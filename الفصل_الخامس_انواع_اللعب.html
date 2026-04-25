@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل الخامس - أنواع اللعب</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d1a;
+    --surface: #13132b;
+    --card: #1a1a35;
+    --card2: #1e1e40;
+    --accent1: #e63e6d;
+    --accent2: #f7a13a;
+    --accent3: #3ecfe6;
+    --accent4: #7c3aed;
+    --accent5: #22c55e;
+    --text: #f0eeff;
+    --muted: #9b9bc0;
+    --border: rgba(255,255,255,0.07);
+    --glow1: rgba(230,62,109,0.18);
+    --glow2: rgba(247,161,58,0.15);
+    --glow3: rgba(62,207,230,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    line-height: 1.85;
+    min-height: 100vh;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 50%, #0a1a2e 100%);
+    padding: 60px 20px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(124,58,237,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent4), var(--accent1));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 6px 20px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff 0%, var(--accent3) 40%, var(--accent1) 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--accent3);
+    font-weight: 600;
+  }
+
+  /* ===== NAV ===== */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 14px 22px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    transition: all 0.25s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'Tajawal', sans-serif;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent1); border-bottom-color: var(--accent1); }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; padding: 30px 16px 60px; max-width: 960px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ===== TYPE CARDS ===== */
+  .type-grid { display: grid; gap: 20px; }
+  
+  .type-card {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .type-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .type-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .type-num {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .type-title { font-size: 1.15rem; font-weight: 800; flex: 1; }
+  .type-toggle { font-size: 1.2rem; color: var(--muted); transition: transform 0.25s; }
+  .type-card.open .type-toggle { transform: rotate(180deg); }
+  .type-body {
+    display: none;
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--border);
+  }
+  .type-card.open .type-body { display: block; }
+
+  /* ===== INFO BLOCKS ===== */
+  .info-block {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    border-right: 3px solid var(--accent3);
+  }
+  .info-block p { color: var(--muted); font-size: 0.97rem; margin-bottom: 6px; }
+  .info-block p:last-child { margin-bottom: 0; }
+
+  .goals-list { list-style: none; margin-top: 10px; }
+  .goals-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+    color: var(--muted);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .goals-list li:last-child { border-bottom: none; }
+  .goals-list li::before {
+    content: '✦';
+    color: var(--accent2);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ===== SUMMARY SECTION ===== */
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .sum-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .sum-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+  .sum-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .sum-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 6px; }
+  .sum-text { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  .trick-box {
+    background: linear-gradient(135deg, rgba(230,62,109,0.12), rgba(247,161,58,0.08));
+    border: 1px solid rgba(230,62,109,0.3);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .trick-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .trick-text { font-size: 0.95rem; color: var(--text); line-height: 1.75; }
+
+  /* ===== QUIZ SECTION ===== */
+  .quiz-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    align-items: center;
+  }
+  .quiz-filter {
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.2s;
+  }
+  .quiz-filter.on { background: var(--accent4); color: #fff; border-color: var(--accent4); }
+
+  .q-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .q-card.hidden { display: none; }
+  .q-meta {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+  }
+  .badge-tf { background: rgba(62,207,230,0.15); color: var(--accent3); }
+  .badge-mc { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .badge-essay { background: rgba(34,197,94,0.15); color: var(--accent5); }
+  .badge-easy { background: rgba(34,197,94,0.1); color: #86efac; }
+  .badge-med { background: rgba(247,161,58,0.1); color: #fcd34d; }
+  .badge-hard { background: rgba(230,62,109,0.1); color: #fca5a5; }
+  .badge-vhard { background: rgba(124,58,237,0.2); color: #c4b5fd; }
+
+  .q-text { font-size: 1rem; font-weight: 600; margin-bottom: 14px; line-height: 1.65; }
+  .q-options { list-style: none; }
+  .q-options li {
+    padding: 9px 14px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .q-options li:hover { background: rgba(124,58,237,0.1); color: var(--text); }
+  .q-options li.correct { background: rgba(34,197,94,0.15) !important; color: #86efac !important; border-color: rgba(34,197,94,0.4) !important; }
+  .q-options li.wrong { background: rgba(230,62,109,0.12) !important; color: #fca5a5 !important; border-color: rgba(230,62,109,0.3) !important; }
+
+  .tf-btns { display: flex; gap: 10px; }
+  .tf-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.2s;
+  }
+  .tf-btn:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+  .tf-btn.correct { background: rgba(34,197,94,0.2) !important; color: #86efac !important; border-color: rgba(34,197,94,0.5) !important; }
+  .tf-btn.wrong { background: rgba(230,62,109,0.15) !important; color: #fca5a5 !important; border-color: rgba(230,62,109,0.4) !important; }
+
+  .answer-reveal {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(34,197,94,0.08);
+    border-radius: 8px;
+    border-right: 3px solid var(--accent5);
+    font-size: 0.9rem;
+    color: #86efac;
+    line-height: 1.65;
+  }
+  .answer-reveal.show { display: block; }
+
+  .essay-answer {
+    margin-top: 12px;
+    padding: 14px;
+    background: rgba(34,197,94,0.07);
+    border-radius: 10px;
+    border-right: 3px solid var(--accent5);
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.75;
+    display: none;
+  }
+  .essay-answer.show { display: block; }
+  .show-ans-btn {
+    margin-top: 10px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(34,197,94,0.12);
+    border: 1px solid rgba(34,197,94,0.3);
+    color: var(--accent5);
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.2s;
+  }
+  .show-ans-btn:hover { background: rgba(34,197,94,0.2); }
+
+  /* colors per type */
+  .c1 { background: linear-gradient(135deg,#e63e6d,#c0234f); }
+  .c2 { background: linear-gradient(135deg,#7c3aed,#5b21b6); }
+  .c3 { background: linear-gradient(135deg,#f7a13a,#d97706); }
+  .c4 { background: linear-gradient(135deg,#3ecfe6,#0891b2); }
+  .c5 { background: linear-gradient(135deg,#22c55e,#15803d); }
+  .c6 { background: linear-gradient(135deg,#ec4899,#9d174d); }
+  .c7 { background: linear-gradient(135deg,#6366f1,#4338ca); }
+
+  .border-c1 { border-right: 4px solid #e63e6d !important; }
+  .border-c2 { border-right: 4px solid #7c3aed !important; }
+  .border-c3 { border-right: 4px solid #f7a13a !important; }
+  .border-c4 { border-right: 4px solid #3ecfe6 !important; }
+  .border-c5 { border-right: 4px solid #22c55e !important; }
+  .border-c6 { border-right: 4px solid #ec4899 !important; }
+  .border-c7 { border-right: 4px solid #6366f1 !important; }
+
+  .sec-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sec-title::before {
+    content: '';
+    display: block;
+    width: 5px; height: 28px;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, var(--accent1), var(--accent4));
+  }
+
+  .sub-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--accent2);
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .score-bar {
+    background: var(--card2);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .score-val { font-size: 1.5rem; font-weight: 900; color: var(--accent5); }
+  .score-label { font-size: 0.85rem; color: var(--muted); }
+  .reset-btn {
+    padding: 8px 20px;
+    border-radius: 50px;
+    background: var(--accent1);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Tajawal', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .reset-btn:hover { opacity: 0.85; }
+
+  @media(max-width:600px){
+    .summary-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">علم نفس اللعب</div>
+  <h1>الفصل الخامس<br>أنواع اللعب</h1>
+  <p class="hero-sub">شرح مفصل · ملخص · تريكات · أسئلة شاملة</p>
+  <div class="hero-stats">
+    <span class="stat-pill">🎮 7 أنواع لعب</span>
+    <span class="stat-pill">✅ 25 صح/غلط</span>
+    <span class="stat-pill">🔘 25 اختياري</span>
+    <span class="stat-pill">📝 10 مقالي</span>
+  </div>
+</div>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('explain')">📖 الشرح المفصل</button>
+  <button class="nav-tab" onclick="showSection('summary')">⚡ ملخص سريع</button>
+  <button class="nav-tab" onclick="showSection('tricks')">🧠 تريكات</button>
+  <button class="nav-tab" onclick="showSection('quiz')">❓ الأسئلة</button>
+</nav>
+
+<!-- =================== SECTION 1: EXPLAIN =================== -->
+<div class="section active" id="explain">
+  <p class="sec-title">الشرح المفصل لأنواع اللعب</p>
+
+  <div class="type-grid">
+
+    <!-- 1 -->
+    <div class="type-card" id="tc1">
+      <div class="type-header" onclick="toggleCard('tc1')">
+        <div class="type-num c1">١</div>
+        <div class="type-title">الألعاب التلقائية</div>
+        <span class="type-toggle">▼</span>
+      </div>
+      <div class="type-body">
+        <div class="info-block border-c1">
+          <p>هي الشكل الأولي من أشكال اللعب، يلعب فيها الطفل حرًا وتلقائيًا بعيدًا عن القواعد المنظمة، وتكون في معظم الحالات فردية وليست جماعية حيث يلعب كل طفل كما يريد.</p>
+        </div>
+        <div class="sub-title">🔍 تفاصيل مهمة</div>
+        <ul class="goals-list">
+          <li>يميل الطفل في مرحلة اللعب التلقائي إلى التدمير - يجذب الدمى بعنف ويرمي بها بعيدًا</li>
+          <li>يبدأ بالظهور من نهاية العام الثاني من عمر الطفل</li>
+          <li>يصبح شكل اللعب التلقائي أقل تدريجيًا مع النمو، ليفسح المجال لأشكال أخرى من اللعب</li>
+          <li>من أبرز أسباب التدمير: نقص التوازن الحسي-الحركي في هذه المرحلة</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="type-card" id="tc2">
+      <div class="type-header" onclick="toggleCard('tc2')">
+        <div class="type-num c2">٢</div>
+        <div class="type-title">الألعاب التمثيلية</div>
+        <span class="type-toggle">▼</span>
+      </div>
+      <div class="type-body">
+        <div class="info-block border-c2">
+          <p>تتجلى في تقمص شخصيات الكبار ومحاكاة سلوكهم وأساليبهم الحياتية التي يراها الطفل وينفعل بها. تعتمد بالدرجة الأولى على خيال الطفل الواسع وتُعرف بالألعاب الإبداعية التخيلية.</p>
+        </div>
+        <div class="sub-title">🎭 أهمية اللعب التمثيلي</div>
+        <ul class="goals-list">
+          <li>يتعلم الأطفال التعبير عن مشاعرهم من الغضب والحزن والقلق</li>
+          <li>يتيح فرصة التفكير حول تجارب إيجابية أو سلبية</li>
+          <li>الطفل لا يستعمل دماغه وصوته فقط بل يستعمل جسمه كله أثناء اللعب</li>
+          <li>يُعد من أبرز أنواع اللعب لدى أطفال الروضة في هذه المرحلة</li>
+          <li>يُعد منفسًا لتفريغ مشاعر التوتر والقلق والخوف والغضب</li>
+          <li>يساعد الطفل على التغلب على مخاوفه واحباطاته (مثلاً: تمثيل دور الطبيب يساعده على التغلب من خوف زيارة الطبيب)</li>
+          <li>يساعد في تطوير المهارات الجسمية عبر استعمال الأدوات والأجهزة</li>
+          <li>يتعلم المهارات الاجتماعية: المشاركة، الإصغاء، التعاون، الانتظار</li>
+          <li>يكتسب مهارة التخطيط وتوزيع الأدوار وحل المشكلات</li>
+        </ul>
+        <div class="sub-title">🏠 بيئة اللعب التمثيلي</div>
+        <div class="info-block border-c2">
+          <p>ركن المنزل، ركن الطبيب، ركن الدكان وغيرها من مراكز الروضة - يجب إتاحة الأثاث والأدوات والمواد اللازمة ليتيح الفرصة للطفل للعب بها.</p>
+        </div>
+        <div class="sub-title">🧠 الوظيفة التعويضية</div>
+        <div class="info-block border-c2">
+          <p>يؤدي اللعب التمثيلي في حياة الطفل وظيفة تعويضية تتمثل في تنمية قدرة الطفل على تجاوز حدود الواقع وتلبية احتياجاته بصورة تعويضية.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="type-card" id="tc3">
+      <div class="type-header" onclick="toggleCard('tc3')">
+        <div class="type-num c3">٣</div>
+        <div class="type-title">الألعاب التركيبية</div>
+        <span class="type-toggle">▼</span>
+      </div>
+      <div class="type-body">
+        <div class="info-block border-c3">
+          <p>يظهر هذا النوع من اللعب في سن الخامسة أو السادسة، حيث يبدأ الطفل بوضع الأشياء جنبًا إلى جنب دون تخطيط مسبق فيكتشف مصادفة أن هذه الأشياء تمثل نموذجًا مما يعرفه.</p>
+        </div>
+        <div class="sub-title">🔧 خصائص مهمة</div>
+        <ul class="goals-list">
+          <li>يتحول اللعب العشوائي إلى أقل ويصبح اللعب أكثر بنائية مع النمو</li>
+          <li>يُعد من المظاهر المميزة لنشاط اللعب في مرحلة الطفولة المتأخرة</li>
+          <li>يتضح في الألعاب المنزلية وتشييد السدود: الأطفال الكبار يضعون خطة اللعبة مسبقًا</li>
+          <li>اهتمت وسائل التكنولوجيا المعاصرة بإنتاج الألعاب التركيبية المتناسبة مع مراحل نمو الطفل</li>
+          <li>أمثلة: بناء منزل أو مدرسة أو مستشفى أو نماذج للسيارات والقطارات من المعادن أو البلاستيك أو الخشب</li>
+        </ul>
+        <div class="sub-title">🎯 أهداف اللعب التركيبي</div>
+        <ul class="goals-list">
+          <li>يتعلم الطفل مهارات ذات علاقة بتنمية تفكيره العلمي: المقارنة، الملاحظة، التحليل، التنبؤ، ومفهوم التوازن</li>
+          <li>يتعلم التمييز والاختلاف بين الأشكال</li>
+          <li>يبتكرون أنماطًا من البناء ويتعلم مفاهيم أساسية في الرياضيات: التصنيف، التسلسل، الأطوال، المساحة، الأعداد، الأجزاء</li>
+          <li>يُسهم في النمو اللغوي والاجتماعي وتطوير مهارته في المحادثة والحوار</li>
+          <li>يُنمي شعور الطفل بالإنجاز ويُعزز ثقته بنفسه وصورته الإيجابية عن ذاته</li>
+          <li>عند إشراك الطفل مع مجموعة يتعلم: المشاركة، التعاون، احترام عمل الآخرين</li>
+          <li>يُنمي قدرة الطفل على التخطيط - ينتقل من التخطيط العشوائي إلى مرحلة البناء</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="type-card" id="tc4">
+      <div class="type-header" onclick="toggleCard('tc4')">
+        <div class="type-num c4">٤</div>
+        <div class="type-title">الألعاب الفنية</div>
+        <span class="type-toggle">▼</span>
+      </div>
+      <div class="type-body">
+        <div class="info-block border-c4">
+          <p>تدخل ضمن نطاق الألعاب التركيبية ولكنها تتفرد بنوع مستقل لأنها نشاط تعبيري فني ينبع من الوجدان والتذوق الجمالي، في حين تعتمد الألعاب التركيبية على شحن الطاقات العقلية المعرفية للطفل.</p>
+        </div>
+        <div class="sub-title">🎨 رسوم الأطفال الفنية</div>
+        <ul class="goals-list">
+          <li>الألعاب الفنية هي رسوم الأطفال التي تعبر عن التألق الإبداعي منذ البداية بالخربشة أو الشخطبة وصولًا إلى الرسم المعبر ذو الدلالة</li>
+          <li>الصغار يعبرون عن أشياء وأشخاص وحيوانات مألوفة في حياتهم</li>
+          <li>الأطفال الكبار يركزون أكثر على رسوم الآلات والأجهزة وتتزايد اهتماماتهم برسوم الأزهار والمنازل والأشجار</li>
+          <li>الفروق بين الجنسين: الصبيان لا يميلون إلى رسم الأشكال الإنسانية كالبنات ولكنهم يراعون النسب الجسمية أكثر</li>
+          <li>الأطفال جميعًا يميلون إلى رسم الأشخاص بين سن الخامسة والحادية عشرة</li>
+          <li>رسوم البنات بعد الحادية عشرة تشمل الطائرات والدبابات والمعارك، بينما رسوم الأولاد تشمل الشخصيات الإنسانية</li>
+        </ul>
+        <div class="sub-title">🎯 أهداف اللعب الفني</div>
+        <ul class="goals-list">
+          <li>خلال اللعب الفني يجرب الطفل استخدام مواد وخامات عديدة: الصلصال، الطين، الصمغ، المقص، أقلام التلوين</li>
+          <li>تساعد هذه المواد على تنمية عضلاته الصغيرة وأنامله وتجعله أكثر استعدادًا لعملية الكتابة</li>
+          <li>تتيح فرصة التعبير عن مشاعره بحرية وإبداع وتعزز صورته الإيجابية عن ذاته</li>
+          <li>تزداد ثقة الطفل بقدراته وتذوقه الجمالي عندما ينجز نشاطه الفني ويعرضه على اللوحة المخصصة</li>
+          <li>يمنح اللعب الفني الطفل الفرصة والوسيلة للتعبير عن الذات والتنفيس بصورة إيجابية</li>
+          <li>قد يكون وسيلة للكشف عن مشاكل كبيرة يعاني منها الطفل</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="type-card" id="tc5">
+      <div class="type-header" onclick="toggleCard('tc5')">
+        <div class="type-num c5">٥</div>
+        <div class="type-title">الألعاب الترويحية والرياضية</div>
+        <span class="type-toggle">▼</span>
+      </div>
+      <div class="type-body">
+        <div class="info-block border-c5">
+          <p>يعيش الأطفال أنشطة الألعاب الترويحية والبدنية التي تنعكس بإيجابية عليهم منذ النصف الثاني من العام الأول. يُشار إليها غالبًا بـ"ألعاب الأم" لأن الطفل يلعبها مع أمه.</p>
+        </div>
+        <div class="sub-title">🏃 خصائص مهمة</div>
+        <ul class="goals-list">
+          <li>تعرف الطفولة انتقال أنواع من الألعاب من جيل لآخر مثل: "اللعبة الاستغامية"، "السوق"، "الثعلب فات"، "رن رن يا جرس"</li>
+          <li>في سنوات ما قبل المدرسة يهتم الطفل باللعب مع الجري ضمن جماعة غير محددة حيث يقلدون بعضًا</li>
+          <li>في حوالي الخامسة يحاول الطفل اختبار مهاراته بلعبة السير على الحواجز أو الحجل على قدم واحدة</li>
+          <li>هذه الألعاب جماعية أكثر لأنها تفتقر إلى التنافس - يتخلى الأطفال عنها في سنوات ما قبل المراهقة</li>
+          <li>تصبح الألعاب التنافسية مميزة للألعاب قبل المراهقة حيث يتركز الاهتمام على التفوق والمهارة</li>
+        </ul>
+        <div class="sub-title">💪 فوائد الألعاب الرياضية</div>
+        <ul class="goals-list">
+          <li>تتعلم الطفل الانسجام مع الآخرين وكيفية التعاون معهم في الأنشطة المختلفة</li>
+          <li>تتحقق فوائد ملموسة في تعلم المهارات الحركية والاتزان الحركي</li>
+          <li>الفاعلية الجسمية لا تقتصر على مظاهر النمو الجسمي السليم فقط بل تنعكس أيضًا على تنشيط الأداء العقلي</li>
+          <li>الدراسات أثبتت وجود علاقة إيجابية بين ارتفاع الذكاء والنمو الجسمي السليم من الطفولة المبكرة حتى المراهقة</li>
+        </ul>
+        <div class="info-block border-c5">
+          <p>⚠️ من لا يتعلم كيف يكسب بتواضع أو يخسر بشرف وبروح طيبة في سبيل تحقيق الهدف فإن هؤلاء الأشخاص لا يحظون بميزة تعلم نظام الروح الرياضية الطيبة وهي لازمة للغاية لحياة سعيدة عند الكبار.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="type-card" id="tc6">
+      <div class="type-header" onclick="toggleCard('tc6')">
+        <div class="type-num c6">٦</div>
+        <div class="type-title">الألعاب الثقافية</div>
+        <span class="type-toggle">▼</span>
+      </div>
+      <div class="type-body">
+        <div class="info-block border-c6">
+          <p>هي أساليب فعالة في تثقيف الطفل حيث يكتسب من خلالها معلومات وخبرات. ومن الألعاب الثقافية: القراءة والبرامج الموجهة للأطفال عبر الإذاعة والتلفزيون والسينما ومسرح الأطفال ومواقع التواصل الاجتماعي.</p>
+        </div>
+        <div class="sub-title">📚 القراءة والميول القرائية حسب العمر</div>
+        <ul class="goals-list">
+          <li>الرضيع في العام الأول: يسمع غناء الكبار الذي يجلب له البهجة</li>
+          <li>العام الثاني: يحب النظر إلى الكتب المصورة بألوان زاهية والاستمتاع بالقصص التي تحكي عنها الصور</li>
+          <li>الصغار يفضلون القصص حول الأشخاص والحيوانات المألوفة ويميلون إلى القصص العصرية حول الفضاء والقصص الفكاهية والدرامية</li>
+          <li>البنات يفضلن القصص حول حيوانات تتسلك سلوك الكائنات الإنسانية</li>
+          <li>في حوالي السادسة أو السابعة: يميل الطفل إلى قصص الطبيعة والرياح والأشجار والطيور أو حكايات الجن أو الشخصيات الخرافية</li>
+          <li>في حوالي التاسعة والعاشرة: يضعف اهتمامه بالحكايات السابقة ويميل إلى قصص المغامرة والكوميديا والرعب وقصص الأشباح</li>
+          <li>في مرحلة المراهقة: تصبح الميول القرائية أكثر صقلًا وأكثر إمتاعًا من الناحية العقلية</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="type-card" id="tc7">
+      <div class="type-header" onclick="toggleCard('tc7')">
+        <div class="type-num c7">٧</div>
+        <div class="type-title">الألعاب الإلكترونية</div>
+        <span class="type-toggle">▼</span>
+      </div>
+      <div class="type-body">
+        <div class="info-block border-c7">
+          <p>برزت في بداية الثمانينات مع التطور العلمي والتكنولوجي وأصبحت مدار بحث وجدل كبيرين. تُعد المرحلة المتقدمة من ألعاب الفيديو والأتاري مرت بمراحل عديدة حتى وصلت إلى شكلها الحالي.</p>
+        </div>
+        <div class="sub-title">💻 مجالات الألعاب الإلكترونية</div>
+        <ul class="goals-list">
+          <li>الألعاب الإلكترونية على الهواتف المحمولة</li>
+          <li>الألعاب الإلكترونية على جهاز الكمبيوتر</li>
+          <li>الألعاب الإلكترونية على شبكة الإنترنت</li>
+          <li>الألعاب الإلكترونية على عارضات التحكم (البلاستيشن) - جهاز حاسب إلكتروني يتميز بمواصفات عالية وكفاءة بالغة الجودة</li>
+          <li>أجهزة قاعات الألعاب الإلكترونية العامة</li>
+        </ul>
+        <div class="sub-title">✅ إيجابيات الألعاب الإلكترونية</div>
+        <ul class="goals-list">
+          <li>تنمية الذكاء وسرعة التفكير وتزيد من الأداء المعرفي</li>
+          <li>تشحذ التفكير الاستراتيجي والمهارات المنطقية</li>
+          <li>تُحسن التناسق بين اليد والعين</li>
+          <li>تُحسن عملية اتخاذ القرار بشكل أفضل وأسرع</li>
+          <li>تُشجع على القراءة (من خلال الحوار بين الشخصيات)</li>
+          <li>تُشبع خيال الطفل وتزيد من نشاطه وحيويته</li>
+          <li>الأطفال الذين يلعبون ألعاب الفيديو غالبًا ما يكون لديهم أداء فكري مرتفع وكفاءة دراسية عالية</li>
+          <li>تزيد الاهتمام بالتكنولوجيا وتُتأقلم الأفراد مع التقنية الحديثة</li>
+          <li>تُساعد الأشخاص المهمشين على التواصل اجتماعيًا عبر العالم الافتراضي</li>
+          <li>تُستخدم كأداة للتدريس في بعض المؤسسات التعليمية</li>
+          <li>تُستخدم كوسيلة فنية في صناعة الموسيقى والأفلام</li>
+          <li>تُشجع على ابتكار الحلول الإبداعية وتطبيق المهارات في الواقع</li>
+        </ul>
+        <div class="sub-title">❌ سلبيات الألعاب الإلكترونية</div>
+        <ul class="goals-list">
+          <li>تُنمي العنف لدى الطفل وتُعلم المراهقين أساليب وطرق ارتكاب الجريمة</li>
+          <li>تجعل الطفل يعيش في عزلة عن الآخرين وتُنمي الشخصية الأنانية وحب النفس</li>
+          <li>الدراسات أثبتت أن الأطفال الذين يميلون للألعاب العنيفة ويمارسونها لديهم تراجع وضعف في التحصيل الأكاديمي</li>
+          <li>أثّرت على المجتمعات ارتفاع نسبة جرائم القتل والسرقة والجرائم الأخلاقية</li>
+          <li>تُؤثر على الصحة العامة: تؤدي إلى التهابات المفاصل وقلة المرونة الحركية والاضطرابات النفسية</li>
+          <li>اللعب لفترات طويلة يُكوّن السلوك الإدماني الوسواسي لدى الطفل</li>
+        </ul>
+        <div class="sub-title">🚨 إدمان الألعاب الإلكترونية</div>
+        <div class="info-block border-c7">
+          <p>تستهلك الألعاب الإلكترونية الكثير من وقت اللاعبين مما يؤدي إلى إدمانها. هذا الإدمان أصبح معترفًا به دوليًا ويُساوي بخطورته إدمان المقامرة القهرية حيث يكون هدف اللاعب هو الفوز.</p>
+          <p style="margin-top:8px">يتحول حب الألعاب الإلكترونية إلى إدمان عندما يقضي اللاعبون معظم وقتهم في اللعب على حساب العمل أو الدراسة أو التمارين البدنية أو المناسبات العائلية أو الأنشطة الاجتماعية.</p>
+        </div>
+        <div class="sub-title">📋 أنواع الإدمان على الألعاب الإلكترونية</div>
+        <ul class="goals-list">
+          <li><strong style="color:var(--accent2)">النوع الأول:</strong> إدمان الألعاب التي تتضمن مهمة واحدة فقط ويلعبها لاعب واحد - عندما يُنهي اللاعب المهمة أو يُحرز نتيجة معينة فإن الإدمان عليها غالبًا ما ينتهي</li>
+          <li><strong style="color:var(--accent2)">النوع الثاني:</strong> إدمان الألعاب التي لا تتضمن مهمة واحدة وليس لها نهاية، يلعبها عدد متنوع من اللاعبين عبر الإنترنت - اللاعب يُنشئ شخصية وهمية ويُنشئ علاقات مع لاعبين آخرين وهذا النوع لا ينتهي منه الإدمان بسرعة</li>
+        </ul>
+        <div class="sub-title">⚠️ علامات الإدمان</div>
+        <ul class="goals-list">
+          <li>تغيُّر في السلوك</li>
+          <li>تغيُّر في المزاج</li>
+          <li>الغزلة الاجتماعية</li>
+          <li>فُقدان الرغبة بالقيام بالأنشطة الممتعة الأخرى</li>
+          <li>القلق أو الاكتئاب</li>
+          <li>تدني الإنجاز في المدرسة أو العمل</li>
+          <li>صعوبة التحكم بالوقت المُستهلك في اللعب</li>
+        </ul>
+        <div class="sub-title">🏥 الآثار الجسدية للإدمان</div>
+        <ul class="goals-list">
+          <li>آلام في الرُّسغ والرقبة والمرفقين</li>
+          <li>ظهور البثور على الجلد</li>
+          <li>حدوث اضطرابات النوم</li>
+          <li>السمنة أو النحافة</li>
+          <li>الخدر في اليدين (الاعتلال العصبي)</li>
+          <li>جلطات الدم</li>
+        </ul>
+        <div class="sub-title">💊 علاج الإدمان</div>
+        <div class="info-block border-c7">
+          <p>لا يجب استخدام الأدوية لعلاج الإدمان على الألعاب الإلكترونية، بل يُفضل اتباع تقنيات علم النفس القياسية مثل استخدام العلاج السُّلوكي المعرفي الذي يَنُص على تعديل أنماط التفكير للتعامل مع مواقف الحياة المختلفة.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CRITERIA -->
+  <div style="margin-top:30px">
+  <p class="sec-title">المعايير العامة لاختيار ألعاب الأطفال</p>
+
+  <div class="type-card" id="tc8">
+    <div class="type-header" onclick="toggleCard('tc8')">
+      <div class="type-num" style="background:linear-gradient(135deg,#e63e6d,#7c3aed);width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center">📋</div>
+      <div class="type-title">شروط عامة لشراء ألعاب الأطفال (11 شرط)</div>
+      <span class="type-toggle">▼</span>
+    </div>
+    <div class="type-body">
+      <ul class="goals-list">
+        <li>مراعاة عمر الطفل ومناسبة اللعبة مع العمر - لكل مرحلة عمرية ألعاب أكثر تناسبًا</li>
+        <li>عدم إعطاء الطفل مجموعة العاب في وقت واحد - اشتراء لعبة واحدة كل فترة أو إخفاء الألعاب وإخراجها له كل أسبوع</li>
+        <li>الابتعاد عن الألعاب الحادة أو التي تخرج مواد سامة كالألوان خصوصًا في المرحلة التي يضع فيها الطفل الأشياء في فمه</li>
+        <li>اختيار لعبة تُنمي عقل وتفكير الطفل مناسبة لعمره وجنسه (ولد أو بنت)</li>
+        <li>اقتناء الألعاب التي تُصدر أصواتًا مفهومة ولها معنى كأصوات الحيوانات وغيرها من الأصوات المألوفة</li>
+        <li>الابتعاد عن الألعاب التي تُصدر أصواتًا مزعجة وليس لها معنى كأصوات بعض الأغاني بلغات مختلفة فهي تؤثر سلبًا على الطفل</li>
+        <li>يمكن شراء الألعاب الجماعية التي تُنمي روح التعاون والعمل الجماعي عند الطفل</li>
+        <li>اختيار بعض الأوقات المناسبة لشراء وإعطاء الطفل اللعبة كأن تكون مكافأة له بعد قيامه بعمل جميل ومحبوب</li>
+        <li>عند شراء ألعاب لمجموعة أخوة: يُراعى لكل طفل لعبة مختلفة لأنه عند الملل يمكنه الاستفادة من لعبة أخيه</li>
+        <li>أن يكون للطفل حرية اختيار نوع لعبته ولضمان عدم شراء مالًا لا يُرغب فيه يمكن تخييره بين لعبتين أو الطفل يختار اللون</li>
+        <li>أن تزيد اللعبة من انتمائه لدينه ولوطنه وهويته وتراثه</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="type-card" style="margin-top:16px" id="tc9">
+    <div class="type-header" onclick="toggleCard('tc9')">
+      <div class="type-num" style="background:linear-gradient(135deg,#3ecfe6,#0891b2);width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center">🔩</div>
+      <div class="type-title">شروط فنية لشراء ألعاب الأطفال</div>
+      <span class="type-toggle">▼</span>
+    </div>
+    <div class="type-body">
+      <ul class="goals-list">
+        <li>ألا يكون فيها جوانب حادة أو زوايا مدببة حتى لا تُؤذي الطفل</li>
+        <li>أن تكون الألوان ثابتة حتى لا تضر الطفل إذا وضعها في فمه</li>
+        <li>ألا تكون ذات شرائط طويلة أو حبال حتى لا تلتف حول رقبة الطفل</li>
+        <li>ألا تكون صغيرة جدًا مما يسهل على الطفل ابتلاعها</li>
+        <li>ألا تكون قابلة للكسر بسهولة أو الاشتعال</li>
+        <li>يجب أن تحتوي الألعاب التي تعمل بالبطاريات على علبة بطاريات مؤمنة ببراغي حتى لا يتمكن الأطفال من فتحها (البطاريات وسوائلها تشكل مخاطر جسيمة: الاختناق، النزيف الداخلي، الحروق الكيميائية)</li>
+        <li>ألا تكون مصنوعة من مواد يمكن للطفل نزع جزءًا منها بأسنانه أو أظافره</li>
+        <li>يجب أن تكون الألعاب المصنوعة من القماش مقاومة للاشتعال</li>
+        <li>يجب أن تكون الألعاب المحشوة قابلة للغسل</li>
+        <li>يجب أن يكون الطلاء على أي لعبة خاليًا من الرصاص</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="type-card" style="margin-top:16px" id="tc10">
+    <div class="type-header" onclick="toggleCard('tc10')">
+      <div class="type-num" style="background:linear-gradient(135deg,#22c55e,#15803d);width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center">📄</div>
+      <div class="type-title">بطاقة البيانات والإرشادات لكل لعبة (6 بنود)</div>
+      <span class="type-toggle">▼</span>
+    </div>
+    <div class="type-body">
+      <p style="color:var(--muted);margin-bottom:12px">يجب أن تزود كل لعبة بتعليمات وإرشادات باللغتين العربية والإنجليزية بطريقة واضحة ومفهومة تتضمن:</p>
+      <ul class="goals-list">
+        <li>اسم الصانع والعلامة التجارية وبلد المنشأ</li>
+        <li>الهدف من اللعبة</li>
+        <li>عدد أفراد اللاعبين</li>
+        <li>عمر الطفل المناسب لاستخدام اللعبة</li>
+        <li>يَذكر إن كانت تحتاج إلى إشراف الكبار</li>
+        <li>طريقة اللعب واستخدام اللعبة ومكوناتها</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="type-card" style="margin-top:16px" id="tc11">
+    <div class="type-header" onclick="toggleCard('tc11')">
+      <div class="type-num" style="background:linear-gradient(135deg,#ec4899,#9d174d);width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center">♿</div>
+      <div class="type-title">ألعاب ذوي الاحتياجات الخاصة</div>
+      <span class="type-toggle">▼</span>
+    </div>
+    <div class="type-body">
+      <div class="sub-title">أنواع ألعاب ذوي الاحتياجات الخاصة</div>
+      <ul class="goals-list">
+        <li><strong style="color:var(--accent3)">ألعاب حسية:</strong> تساعد على تنمية الحواس الخمس لدى الطفل، مثل الألعاب التي تستخدم الماء والرمل والمواد الناعمة والأصوات المختلفة</li>
+        <li><strong style="color:var(--accent3)">ألعاب حركية:</strong> تساعد على تطوير المهارات الحركية الدقيقة والكبيرة، مثل الألعاب التي تستخدم الأيدي والأصابع وألعاب التوازن والحركة</li>
+        <li><strong style="color:var(--accent3)">ألعاب لغوية:</strong> تساعد على تطوير مهارات اللغة والتواصل، مثل الألعاب التي تستخدم الصور والكلمات والألعاب الحكي والقراءة</li>
+        <li><strong style="color:var(--accent3)">ألعاب اجتماعية:</strong> تُشجع على التفاعل الاجتماعي والتواصل، مثل ألعاب المجموعات وألعاب التعاون</li>
+      </ul>
+      <div class="sub-title">نصائح لاختيار ألعاب ذوي الاحتياجات الخاصة</div>
+      <ul class="goals-list">
+        <li>تحديد الاحتياجات: حدد الاحتياجات الخاصة لطفلك لتتمكن من اختيار الألعاب المناسبة</li>
+        <li>التركيز على المهارات: اختر الألعاب التي تساعد على تطوير المهارات التي يحتاجها طفلك لتحقيق التقدم</li>
+        <li>الأمان: تأكد من أن الألعاب آمنة وخالية من أي أجزاء صغيرة يمكن أن تتسبب في الاختناق</li>
+        <li>المرونة: اختر ألعابًا يمكن تعديلها لتتناسب احتياجات طفلك المتغيرة</li>
+        <li>التنوع: قدم لطفلك مجموعة متنوعة من الألعاب لتشجيعه على الاستكشاف والتعلم</li>
+      </ul>
+      <div class="sub-title">أمثلة على ألعاب ذوي الفئات الخاصة</div>
+      <ul class="goals-list">
+        <li>الألعاب الناعمة: مثل الوسائد والألعاب القماشية والكرات الناعمة</li>
+        <li>الألعاب الموسيقية: مثل الآلات الموسيقية الصغيرة والطبول</li>
+        <li>ألعاب البناء: مثل المكعبات والألعاب المغناطيسية</li>
+        <li>ألعاب الماء والرمل: مثل أحواض الماء والرمل والألعاب التي تستخدمهما</li>
+        <li>الألعاب الإلكترونية التعليمية: مصممة خصيصًا لتطوير مهارات الأطفال ذوي الاحتياجات الخاصة</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="type-card" style="margin-top:16px" id="tc12">
+    <div class="type-header" onclick="toggleCard('tc12')">
+      <div class="type-num" style="background:linear-gradient(135deg,#6366f1,#4338ca);width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center">🧩</div>
+      <div class="type-title">اللعب الحسي لدى ذوي الاحتياجات الخاصة</div>
+      <span class="type-toggle">▼</span>
+    </div>
+    <div class="type-body">
+      <div class="sub-title">أنواع اللعب المتاحة</div>
+      <ul class="goals-list">
+        <li><strong style="color:var(--accent2)">اللعب الحسي:</strong> يركز على تحفيز الحواس مثل اللمس والسمع والبصر - يساعد في تعزيز الإدراك الحسي وتطوير المهارات العصبية</li>
+        <li><strong style="color:var(--accent2)">اللعب الحركي:</strong> يعتمد على الأنشطة التي تتطلب الحركة مثل الجري والقفز أو التسلق - يساعد في تحسين التنسيق الحركي واللياقة البدنية</li>
+        <li><strong style="color:var(--accent2)">اللعب الرمزي:</strong> يشمل التمثيل والتخيل ويساعد في تطوير خيالهم والقدرة على التفكير الرمزي</li>
+        <li><strong style="color:var(--accent2)">اللعب التعليمي:</strong> يركز على تعليم مهارات معينة مثل الحساب أو القراءة بطريقة مرحة وتفاعلية</li>
+        <li><strong style="color:var(--accent2)">ألعاب التركيز والانتباه:</strong> تهدف إلى تعزيز قدرة الطفل على التركيز والانتباه لفترات أطول وتشمل ألعاب الألغاز وألعاب المطابقة</li>
+        <li><strong style="color:var(--accent2)">ألعاب التوازن:</strong> مثل التزلج أو الألعاب التي تتطلب الوقوف على سطح غير مستقر - تساعد على تحسين توازنهم وتطوير قدراتهم الحركية</li>
+        <li><strong style="color:var(--accent2)">ألعاب التواصل واللغة:</strong> تساعد في تحسين مهارات التواصل مثل الألعاب التي تتطلب تبادل الحديث أو الألعاب التي تعتمد على الاستماع والفهم</li>
+      </ul>
+      <div class="sub-title">فوائد اللعب الحسي لذوي الفئات الخاصة</div>
+      <ul class="goals-list">
+        <li>التطور الإدراكي: من خلال فهم كيفية عمل الأشياء ومقارنة خصائص المواد المختلفة ببعضها البعض</li>
+        <li>المهارات الاجتماعية: يمكن للأطفال مشاهدة كيفية لعب الآخرين ونسخ الأفكار ومشاركتها بطريقة سليمة</li>
+        <li>الوعي الذاتي: يتعلم الأطفال التمييز بين الأشياء التي يحبونها وتلك التي لا يحبونها مما يزيد من فهمهم لأنفسهم</li>
+        <li>التطور البدني: يمكن أن تكون الأنشطة الحسية تدريبًا جيدًا للعضلات الصغيرة في الأيدي وأصابعهم (التحكم الدقيق في الحركة)</li>
+        <li>التطور العاطفي: يمكن أن يكون اللعب وسيلة جيدة لإطلاق العنان للطاقة وللتخفيف من التوتر كما يمكن للأطفال التعبير عن المشاعر الإيجابية الخاصة بهم بسهولة</li>
+        <li>مهارات الاتصال: مهما كان مستوى تطور اللغة لديهم، يمكن للأطفال التعبير عن ردود أفعالهم على المواد المختلفة (كإظهار الإثارة عند رش الماء أو التعجب عندما يواجهون شيئًا جديدًا)</li>
+      </ul>
+      <div class="info-block" style="border-right:3px solid var(--accent4)">
+        <p>من الضرورة التركيز على أنه يجب مساعدة الطفل على التكيف مع المحيط الذي يلعب فيه حتى يتمكن من تحقيق أقصى استفادة من تجربة اللعب. في حال كان الطفل شديد الحساسية، يجب القيام بإدخال الأمور الجديدة لحياته بعناية وإدراك الأمور التي لا تعجبه. وفي حال كان الطفل يعاني من إعاقة حركية، فيجب التأكد من إمكانية الوصول إلى مكان يستطيع فيه التحرك بحرية وأمان.</p>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<!-- =================== SECTION 2: SUMMARY =================== -->
+<div class="section" id="summary">
+  <p class="sec-title">الملخص السريع ⚡</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <div class="sum-icon">🎲</div>
+      <div class="sum-title" style="color:#e63e6d">الألعاب التلقائية</div>
+      <div class="sum-text">شكل أولي حر بلا قواعد - فردي - يميل فيها الطفل للتدمير - تظهر من العام الثاني - تقل تدريجيًا مع النمو</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-icon">🎭</div>
+      <div class="sum-title" style="color:#a78bfa">الألعاب التمثيلية</div>
+      <div class="sum-text">تقمص شخصيات الكبار - تعتمد على الخيال - تُعبر عن المشاعر - وظيفة تعويضية - أبرز ألعاب الروضة</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-icon">🧱</div>
+      <div class="sum-title" style="color:#f7a13a">الألعاب التركيبية</div>
+      <div class="sum-text">تبدأ في سن 5-6 سنوات - وضع أشياء جنبًا لجنب - تُنمي التفكير العلمي والرياضيات والمهارات الاجتماعية</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-icon">🎨</div>
+      <div class="sum-title" style="color:#22d3ee">الألعاب الفنية</div>
+      <div class="sum-text">نشاط تعبيري جمالي - رسوم الأطفال - تُنمي العضلات الصغيرة - تمهيد للكتابة - تُعبر عن الذات</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-icon">⚽</div>
+      <div class="sum-title" style="color:#22c55e">الألعاب الترويحية</div>
+      <div class="sum-text">تبدأ من النصف الثاني للعام الأول - جماعية - تُنمي الروح الرياضية - تُحسن الذكاء والنمو الجسمي</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-icon">📚</div>
+      <div class="sum-title" style="color:#f472b6">الألعاب الثقافية</div>
+      <div class="sum-text">القراءة والتلفزيون والإذاعة والمسرح - تُكسب المعلومات والخبرات - تتطور الميول القرائية مع العمر</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-icon">🎮</div>
+      <div class="sum-title" style="color:#818cf8">الألعاب الإلكترونية</div>
+      <div class="sum-text">بدأت الثمانينات - سلاح ذو حدين - تُنمي الذكاء لكن تُسبب الإدمان والعنف - تحتاج رقابة</div>
+    </div>
+  </div>
+
+  <p class="sec-title" style="margin-top:30px">جدول المعايير دفعة واحدة 📊</p>
+  <div class="type-card" id="tc_sum1">
+    <div class="type-header" onclick="toggleCard('tc_sum1')">
+      <div class="type-num" style="background:linear-gradient(135deg,#f7a13a,#d97706);width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center">📌</div>
+      <div class="type-title">ملخص المعايير والشروط</div>
+      <span class="type-toggle">▼</span>
+    </div>
+    <div class="type-body">
+      <div class="sub-title">الشروط العامة = 11 شرط</div>
+      <div class="info-block"><p>عمر الطفل ✦ كمية الألعاب ✦ تجنب الحادة والسامة ✦ تنمية العقل ✦ أصوات مفهومة ✦ تجنب الأصوات المزعجة ✦ ألعاب جماعية ✦ التوقيت المناسب كمكافأة ✦ لعبة مختلفة لكل أخ ✦ حرية الاختيار للطفل ✦ ارتباط بالهوية والتراث</p></div>
+      <div class="sub-title">الشروط الفنية = 10 شروط</div>
+      <div class="info-block"><p>بلا حواف حادة ✦ ألوان ثابتة ✦ بلا حبال طويلة ✦ حجم مناسب (لا تُبتلع) ✦ متينة لا تنكسر ✦ بطاريات مؤمنة ✦ مواد لا تُنزع بالأسنان ✦ قماش مقاوم للاشتعال ✦ محشوة قابلة للغسل ✦ طلاء بلا رصاص</p></div>
+      <div class="sub-title">بطاقة البيانات = 6 بنود</div>
+      <div class="info-block"><p>اسم الصانع والعلامة وبلد المنشأ ✦ الهدف ✦ عدد اللاعبين ✦ العمر المناسب ✦ هل تحتاج إشراف ✦ طريقة الاستخدام والمكونات</p></div>
+      <div class="sub-title">علامات الإدمان = 7 علامات</div>
+      <div class="info-block"><p>تغير السلوك ✦ تغير المزاج ✦ العزلة الاجتماعية ✦ فقدان الرغبة بالأنشطة الأخرى ✦ القلق أو الاكتئاب ✦ تدني الإنجاز ✦ صعوبة التحكم في وقت اللعب</p></div>
+      <div class="sub-title">الآثار الجسدية للإدمان = 6 آثار</div>
+      <div class="info-block"><p>آلام الرسغ والرقبة والمرفقين ✦ بثور على الجلد ✦ اضطرابات النوم ✦ سمنة أو نحافة ✦ خدر اليدين ✦ جلطات الدم</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== SECTION 3: TRICKS =================== -->
+<div class="section" id="tricks">
+  <p class="sec-title">تريكات التذكر السريع 🧠</p>
+
+  <div class="trick-box">
+    <div class="trick-label">🎯 تريكة ١ - أنواع اللعب السبعة</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">جملة: "تَتَتَتَتَثَإ"</strong><br>
+      <strong>تـ</strong>لقائية ← <strong>تـ</strong>مثيلية ← <strong>تـ</strong>ركيبية ← <strong>تـ</strong>فنية ← <strong>تـ</strong>رويحية ورياضية ← <strong>ثـ</strong>قافية ← <strong>إ</strong>لكترونية
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="trick-label">🎯 تريكة ٢ - الشروط الفنية العشرة</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">تذكر كلمة "حَوَّلَت طِفلي مُتيناً"</strong><br>
+      حواف ← ألوان (ثابتة) ← وحبال بلا ← لا تُبتلع ← طيبة (متينة) ← إطار البطارية مؤمن ← فم (لا تُنزع بالأسنان) ← قماش مقاوم للاشتعال ← محشوة تُغسل ← طلاء بلا رصاص
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="trick-label">🎯 تريكة ٣ - علامات الإدمان السبع</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">جملة: "سَلوكُ مَزاجي غَرِيبٌ فَقَد قَلَقَه صَعُبَ"</strong><br>
+      <strong>سـ</strong>لوك (تغيُّر) ← <strong>مـ</strong>زاج (تغيُّر) ← <strong>غـ</strong>زلة اجتماعية ← <strong>فـ</strong>قدان الرغبة ← <strong>قـ</strong>لق أو اكتئاب ← <strong>قـ</strong>لة الإنجاز ← <strong>صـ</strong>عوبة التحكم في الوقت
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="trick-label">🎯 تريكة ٤ - الآثار الجسدية للإدمان</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">جملة: "رَقَبتي بَثّت نَومي سَمَنَت وَخَدَّرت جَلَطتي"</strong><br>
+      <strong>رـ</strong>سغ ورقبة ومرفقين ← <strong>بـ</strong>ثور ← <strong>نـ</strong>وم (اضطرابات) ← <strong>سـ</strong>منة/نحافة ← <strong>خـ</strong>در في اليدين ← <strong>جـ</strong>لطات الدم
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="trick-label">🎯 تريكة ٥ - بطاقة البيانات (6 بنود)</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">تذكر: "صانِع هَدَفَه عَدَد عُمر إشراف طريقة"</strong><br>
+      <strong>صـ</strong>انع والعلامة وبلد المنشأ ← <strong>هـ</strong>دف ← <strong>عـ</strong>دد اللاعبين ← <strong>عـ</strong>مر مناسب ← <strong>إـ</strong>شراف (هل يحتاج؟) ← <strong>طـ</strong>ريقة الاستخدام والمكونات
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="trick-label">🎯 تريكة ٦ - أنواع ألعاب ذوي الاحتياجات الخاصة</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">جملة: "حَسِّي حَرِّكني لُغَتي اجتماعي"</strong><br>
+      <strong>حـ</strong>سية ← <strong>حـ</strong>ركية ← <strong>لـ</strong>غوية ← <strong>اـ</strong>جتماعية
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="trick-label">🎯 تريكة ٧ - فوائد اللعب الحسي (6 فوائد)</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">جملة: "إدراكي اجتماعي وعيي بَدَني عاطفي اتصالي"</strong><br>
+      التطور <strong>الإـ</strong>دراكي ← المهارات <strong>الاـ</strong>جتماعية ← <strong>الوـ</strong>عي الذاتي ← التطور <strong>البـ</strong>دني ← التطور <strong>العـ</strong>اطفي ← مهارات <strong>الاـ</strong>تصال
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="trick-label">🎯 تريكة ٨ - نوعا الإدمان الإلكتروني</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">فردي محدود = ينتهي 🟢 | جماعي لا نهاية له = لا ينتهي 🔴</strong><br>
+      النوع الأول: لاعب واحد، مهمة واحدة، له نهاية ← الإدمان ينتهي<br>
+      النوع الثاني: لاعبون متعددون عبر الإنترنت، لا نهاية للعبة ← الإدمان لا ينتهي بسرعة
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="trick-label">🎯 تريكة ٩ - مجالات الألعاب الإلكترونية الخمس</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">جملة: "هاتِف كمبيوتر إنترنت بلاستيشن قاعات"</strong><br>
+      الهواتف المحمولة ← الكمبيوتر ← شبكة الإنترنت ← عارضات التحكم (البلاستيشن) ← قاعات الألعاب العامة
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="trick-label">💡 تريكة ١٠ - الفرق بين التركيبي والفني</div>
+    <div class="trick-text">
+      <strong style="color:var(--accent2)">التركيبي = عقل + تفكير علمي 🧠 | الفني = وجدان + جمال 🎨</strong><br>
+      الألعاب التركيبية: تعتمد على الطاقات العقلية المعرفية<br>
+      الألعاب الفنية: نشاط تعبيري ينبع من الوجدان والتذوق الجمالي
+    </div>
+  </div>
+</div>
+
+<!-- =================== SECTION 4: QUIZ =================== -->
+<div class="section" id="quiz">
+  <p class="sec-title">بنك الأسئلة الشامل ❓</p>
+
+  <div class="score-bar">
+    <div>
+      <div class="score-val" id="score-val">0 / 0</div>
+      <div class="score-label">نتيجتك حتى الآن</div>
+    </div>
+    <button class="reset-btn" onclick="resetQuiz()">🔄 إعادة تعيين</button>
+  </div>
+
+  <div class="quiz-controls">
+    <span style="font-weight:700;font-size:13px;color:var(--muted)">نوع:</span>
+    <button class="quiz-filter on" onclick="filterQ(this,'all')">الكل</button>
+    <button class="quiz-filter" onclick="filterQ(this,'tf')">✅ صح وغلط</button>
+    <button class="quiz-filter" onclick="filterQ(this,'mc')">🔘 اختياري</button>
+    <button class="quiz-filter" onclick="filterQ(this,'essay')">📝 مقالي</button>
+    <span style="font-weight:700;font-size:13px;color:var(--muted);margin-right:8px">مستوى:</span>
+    <button class="quiz-filter" onclick="filterQ(this,'easy')">سهل</button>
+    <button class="quiz-filter" onclick="filterQ(this,'med')">متوسط</button>
+    <button class="quiz-filter" onclick="filterQ(this,'hard')">صعب</button>
+    <button class="quiz-filter" onclick="filterQ(this,'vhard')">صعب جداً</button>
+  </div>
+
+  <div id="quiz-list">
+
+  <!-- ===== صح وغلط ===== -->
+  <div class="q-card" data-type="tf" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">١- الألعاب التلقائية هي أبسط أشكال اللعب وتكون في الغالب فردية.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - الألعاب التلقائية هي شكل أولي حر بلا قواعد وتكون فردية في معظم الحالات.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - الألعاب التلقائية هي شكل أولي حر بلا قواعد وتكون فردية في معظم الحالات.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-1"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٢- الألعاب التمثيلية تعتمد بالدرجة الأولى على التفكير المنطقي للطفل.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, false, 'خطأ - الألعاب التمثيلية تعتمد بالدرجة الأولى على خيال الطفل الواسع وإبداعه وليس على التفكير المنطقي.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, false, 'خطأ - الألعاب التمثيلية تعتمد بالدرجة الأولى على خيال الطفل الواسع وإبداعه وليس على التفكير المنطقي.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-2"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٣- علاج إدمان الألعاب الإلكترونية يعتمد أساسًا على الأدوية النفسية.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, false, 'خطأ - لا يجب استخدام الأدوية لعلاج الإدمان بل يُفضل العلاج السلوكي المعرفي.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, false, 'خطأ - لا يجب استخدام الأدوية لعلاج الإدمان بل يُفضل العلاج السلوكي المعرفي.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-3"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٤- الألعاب الترويحية تُشار إليها غالبًا بـ"ألعاب الأم" لأن الطفل يلعبها مع أمه.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - الألعاب الترويحية تُشار إليها بألعاب الأم لأن الطفل يلعبها في الغالب مع أمه.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - الألعاب الترويحية تُشار إليها بألعاب الأم لأن الطفل يلعبها في الغالب مع أمه.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-4"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٥- يجب أن يتضمن طلاء أي لعبة للأطفال نسبة من الرصاص لضمان متانة اللون.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, false, 'خطأ - يجب أن يكون الطلاء على أي لعبة خاليًا تمامًا من الرصاص لأنه ضار بصحة الطفل.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, false, 'خطأ - يجب أن يكون الطلاء على أي لعبة خاليًا تمامًا من الرصاص لأنه ضار بصحة الطفل.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-5"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٦- الألعاب التركيبية تبدأ في الظهور في سن الثالثة تقريبًا.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, false, 'خطأ - الألعاب التركيبية تظهر في سن الخامسة أو السادسة وليس الثالثة.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, false, 'خطأ - الألعاب التركيبية تظهر في سن الخامسة أو السادسة وليس الثالثة.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-6"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٧- إدمان الألعاب الإلكترونية يُساوي بخطورته إدمان المقامرة القهرية وفق الاعتراف الدولي.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - الإدمان على الألعاب الإلكترونية أصبح معترفًا به دوليًا ويُساوي بخطورته إدمان المقامرة القهرية.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - الإدمان على الألعاب الإلكترونية أصبح معترفًا به دوليًا ويُساوي بخطورته إدمان المقامرة القهرية.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-7"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٨- الألعاب الفنية تندرج ضمن نطاق الألعاب التركيبية لكنها تتفرد بطابع وجداني جمالي.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - الألعاب الفنية تدخل ضمن الألعاب التركيبية لكنها تتفرد بنوع مستقل لأنها نشاط تعبيري ينبع من الوجدان والتذوق الجمالي.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - الألعاب الفنية تدخل ضمن الألعاب التركيبية لكنها تتفرد بنوع مستقل لأنها نشاط تعبيري ينبع من الوجدان والتذوق الجمالي.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-8"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٩- من فوائد الألعاب الرياضية أن الدراسات أثبتت وجود علاقة إيجابية بين ارتفاع الذكاء والنمو الجسمي السليم.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - الدراسات أثبتت فعلًا وجود علاقة إيجابية بين ارتفاع الذكاء والنمو الجسمي السليم من الطفولة المبكرة حتى المراهقة.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - الدراسات أثبتت فعلًا وجود علاقة إيجابية بين ارتفاع الذكاء والنمو الجسمي السليم من الطفولة المبكرة حتى المراهقة.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-9"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">١٠- يُنصح بإعطاء الطفل مجموعة كبيرة من الألعاب دفعة واحدة لتوفير الاختيار الواسع له.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, false, 'خطأ - يجب عدم إعطاء الطفل مجموعة الألعاب في وقت واحد لأن الطفل يمل منها. الأفضل إعطاؤه لعبة واحدة كل فترة.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, false, 'خطأ - يجب عدم إعطاء الطفل مجموعة الألعاب في وقت واحد لأن الطفل يمل منها. الأفضل إعطاؤه لعبة واحدة كل فترة.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-10"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">١١- الطفل في حوالي التاسعة والعاشرة يفضل قصص الطبيعة والأشجار والطيور أكثر من قصص المغامرة.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, false, 'خطأ - في سن التاسعة والعاشرة يضعف اهتمام الطفل بقصص الطبيعة ويميل إلى قصص المغامرة والكوميديا والرعب وقصص الأشباح.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, false, 'خطأ - في سن التاسعة والعاشرة يضعف اهتمام الطفل بقصص الطبيعة ويميل إلى قصص المغامرة والكوميديا والرعب وقصص الأشباح.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-11"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">١٢- الأطفال الصبيان يميلون أكثر من البنات إلى رسم الأشكال الإنسانية بمراعاة النسب الجسمية.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, false, 'خطأ - البنات هن اللواتي يراعين النسب الجسمية أكثر، بينما الصبيان لا يميلون إلى رسم الأشكال الإنسانية.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, false, 'خطأ - البنات هن اللواتي يراعين النسب الجسمية أكثر، بينما الصبيان لا يميلون إلى رسم الأشكال الإنسانية.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-12"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">١٣- إدمان النوع الأول من الألعاب الإلكترونية (اللاعب الواحد ذو المهمة المحددة) لا ينتهي بسرعة لأن لا نهاية للعبة.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, false, 'خطأ - هذا وصف النوع الثاني. النوع الأول (لاعب واحد مهمة واحدة) الإدمان عليه غالبًا ما ينتهي عند إنهاء المهمة أو إحراز نتيجة معينة.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, false, 'خطأ - هذا وصف النوع الثاني. النوع الأول (لاعب واحد مهمة واحدة) الإدمان عليه غالبًا ما ينتهي عند إنهاء المهمة أو إحراز نتيجة معينة.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-13"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">١٤- اللعب التمثيلي يؤدي وظيفة تعويضية تتمثل في تنمية قدرة الطفل على تجاوز حدود الواقع وتلبية احتياجاته تعويضيًا.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - الوظيفة التعويضية للعب التمثيلي هي بالضبط تنمية قدرة الطفل على تجاوز حدود الواقع وتلبية احتياجاته بصورة تعويضية.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - الوظيفة التعويضية للعب التمثيلي هي بالضبط تنمية قدرة الطفل على تجاوز حدود الواقع وتلبية احتياجاته بصورة تعويضية.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-14"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">١٥- اللاعب في النوع الثاني من إدمان الألعاب الإلكترونية قد يستخدم اللعبة كطريقة للهروب من الواقع لأنه يشعر بأنه أكثر قبولاً في شخصيته الوهمية الموجودة في اللعبة.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح تمامًا - هذا ما نص عليه الكتاب حرفيًا. اللاعب في النوع الثاني قد يستخدم اللعبة للهروب من الواقع لأنه يشعر بأنه أكثر قبولاً في شخصيته الوهمية.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح تمامًا - هذا ما نص عليه الكتاب حرفيًا. اللاعب في النوع الثاني قد يستخدم اللعبة للهروب من الواقع لأنه يشعر بأنه أكثر قبولاً في شخصيته الوهمية.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-15"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">١٦- تُنمي الألعاب الرياضية الروح الرياضية الطيبة التي تعتبرها الكتب المرجعية ضرورية للغاية لحياة سعيدة عند الكبار.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - نص الكتاب على أن الروح الرياضية الطيبة لازمة للغاية لحياة سعيدة عند الكبار.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - نص الكتاب على أن الروح الرياضية الطيبة لازمة للغاية لحياة سعيدة عند الكبار.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-16"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">١٧- البلاستيشن هو جهاز حاسب إلكتروني يتميز بمواصفات عالية وكفاءة بالغة الجودة يُستخدم في الألعاب الإلكترونية على عارضات التحكم.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - هذا هو التعريف الدقيق للبلاستيشن كما ورد في الكتاب.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - هذا هو التعريف الدقيق للبلاستيشن كما ورد في الكتاب.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-17"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">١٨- الألعاب التركيبية تُنمي قدرة الطفل على الانتقال من مرحلة التخطيط المنظم إلى مرحلة البناء العشوائي.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, false, 'خطأ - العكس هو الصحيح. الألعاب التركيبية تُنمي قدرة الطفل على الانتقال من مرحلة التخطيط العشوائي إلى مرحلة البناء المنظم.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, false, 'خطأ - العكس هو الصحيح. الألعاب التركيبية تُنمي قدرة الطفل على الانتقال من مرحلة التخطيط العشوائي إلى مرحلة البناء المنظم.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-18"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">١٩- في حال كان طفل ذو احتياجات خاصة يعاني من إعاقة حركية يجب التأكد من إمكانية وصوله لمكان يستطيع فيه التحرك بحرية وأمان.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - نص الكتاب على ضرورة التأكد من إمكانية وصول الطفل ذي الإعاقة الحركية إلى مكان يتحرك فيه بحرية وأمان.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - نص الكتاب على ضرورة التأكد من إمكانية وصول الطفل ذي الإعاقة الحركية إلى مكان يتحرك فيه بحرية وأمان.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-19"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٢٠- اللعب الفني يُعتبر وسيلة لكشف المشاكل التي يعاني منها الطفل فضلًا عن كونه وسيلة للتعبير.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - اللعب الفني يمنح الطفل الفرصة للتعبير عن الذات وقد يكون وسيلة للكشف عن مشاكل كبيرة يعاني منها الطفل.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - اللعب الفني يمنح الطفل الفرصة للتعبير عن الذات وقد يكون وسيلة للكشف عن مشاكل كبيرة يعاني منها الطفل.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-20"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٢١- الألعاب الثقافية تشمل القراءة والتلفزيون والإذاعة والمسرح ومواقع التواصل الاجتماعي.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - كل هذه الوسائل تندرج ضمن الألعاب الثقافية التي يكتسب الطفل من خلالها معلومات وخبرات.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - كل هذه الوسائل تندرج ضمن الألعاب الثقافية التي يكتسب الطفل من خلالها معلومات وخبرات.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-21"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">٢٢- من أسباب تصميم الألعاب الإلكترونية بطريقة تزيد عدد اللاعبين أن اللعبة تُشكّل تحديًا دائمًا للاعب حتى يتمكن من الفوز.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - نص الكتاب على أن مصممي الألعاب صمموها لزيادة عدد اللاعبين لأنها تُشكّل تحديًا دائمًا للاعب حتى يتمكن من الفوز مما يجعله يُمضي وقتًا أطول في محاولة الفوز.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - نص الكتاب على أن مصممي الألعاب صمموها لزيادة عدد اللاعبين لأنها تُشكّل تحديًا دائمًا للاعب حتى يتمكن من الفوز مما يجعله يُمضي وقتًا أطول في محاولة الفوز.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-22"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">٢٣- من فوائد اللعب الحسي لذوي الاحتياجات الخاصة: أن الأطفال يتعلمون التمييز بين الأشياء التي يحبونها وتلك التي لا يحبونها (الوعي الذاتي).</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - هذا هو الوعي الذاتي كفائدة من فوائد اللعب الحسي لدى ذوي الاحتياجات الخاصة.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - هذا هو الوعي الذاتي كفائدة من فوائد اللعب الحسي لدى ذوي الاحتياجات الخاصة.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-23"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٢٤- الألعاب الإلكترونية بدأت تظهر في بداية الثمانينات مع التطور العلمي والتكنولوجي.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - برزت الألعاب الإلكترونية في بداية الثمانينات مع التطور العلمي والتكنولوجي.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - برزت الألعاب الإلكترونية في بداية الثمانينات مع التطور العلمي والتكنولوجي.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-24"></div>
+  </div>
+
+  <div class="q-card" data-type="tf" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-tf">صح / غلط</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٢٥- ألعاب اللغة والتواصل لذوي الاحتياجات الخاصة تتضمن الألعاب التي تتطلب تبادل الحديث أو الاستماع والفهم.</div>
+    <div class="tf-btns">
+      <button class="tf-btn" onclick="answerTF(this, true, true, 'صحيح - ألعاب التواصل واللغة تشمل الألعاب التي تتطلب تبادل الحديث أو الألعاب التي تعتمد على الاستماع والفهم.')">صح ✓</button>
+      <button class="tf-btn" onclick="answerTF(this, false, true, 'صحيح - ألعاب التواصل واللغة تشمل الألعاب التي تتطلب تبادل الحديث أو الألعاب التي تعتمد على الاستماع والفهم.')">غلط ✗</button>
+    </div>
+    <div class="answer-reveal" id="r-25"></div>
+  </div>
+
+  <!-- ===== اختياري ===== -->
+  <div class="q-card" data-type="mc" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٢٦- الألعاب التلقائية عند الطفل تكون في معظم الحالات:</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) جماعية منظمة</li>
+      <li onclick="answerMC(this, true)">ب) فردية بدون قواعد</li>
+      <li onclick="answerMC(this, false)">ج) تعاونية مخططة</li>
+      <li onclick="answerMC(this, false)">د) تنافسية منظمة</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب - فردية بدون قواعد</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٢٧- أي من التالي يُعد من مجالات الألعاب الإلكترونية؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) ألعاب الطين والرمل فقط</li>
+      <li onclick="answerMC(this, true)">ب) الهواتف المحمولة والبلاستيشن والكمبيوتر</li>
+      <li onclick="answerMC(this, false)">ج) ألعاب الدور في المسرح</li>
+      <li onclick="answerMC(this, false)">د) ألعاب الرياضة في الملاعب</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٢٨- كم عدد بنود بطاقة البيانات والإرشادات المطلوبة لكل لعبة؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) 4 بنود</li>
+      <li onclick="answerMC(this, false)">ب) 5 بنود</li>
+      <li onclick="answerMC(this, true)">ج) 6 بنود</li>
+      <li onclick="answerMC(this, false)">د) 8 بنود</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ج - 6 بنود (الصانع، الهدف، عدد اللاعبين، العمر، الإشراف، طريقة الاستخدام)</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٢٩- ما هو النوع المفضل من الألعاب لطفل الروضة؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) الألعاب التركيبية</li>
+      <li onclick="answerMC(this, true)">ب) الألعاب التمثيلية</li>
+      <li onclick="answerMC(this, false)">ج) الألعاب الإلكترونية</li>
+      <li onclick="answerMC(this, false)">د) الألعاب الثقافية</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب - الألعاب التمثيلية تُعد من أبرز أنواع اللعب لدى أطفال الروضة</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٣٠- ما الطريقة المثلى لعلاج إدمان الألعاب الإلكترونية وفق الكتاب؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) الأدوية النفسية المهدئة</li>
+      <li onclick="answerMC(this, false)">ب) الحرمان الكلي من الألعاب</li>
+      <li onclick="answerMC(this, true)">ج) العلاج السلوكي المعرفي</li>
+      <li onclick="answerMC(this, false)">د) تشجيع اللعب الإلكتروني المحدود</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ج - العلاج السلوكي المعرفي الذي يُعدّل أنماط التفكير</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٣١- أي من التالي يُعد من الآثار الجسدية لإدمان الألعاب الإلكترونية؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) تطور مهارات التواصل الاجتماعي</li>
+      <li onclick="answerMC(this, true)">ب) آلام في الرُّسغ والرقبة والمرفقين</li>
+      <li onclick="answerMC(this, false)">ج) تحسن الذاكرة على المدى البعيد</li>
+      <li onclick="answerMC(this, false)">د) تطور التنسيق الحركي</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٣٢- في أي سن تبدأ ألعاب التركيب بالظهور لدى الطفل؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) 2-3 سنوات</li>
+      <li onclick="answerMC(this, false)">ب) 3-4 سنوات</li>
+      <li onclick="answerMC(this, true)">ج) 5-6 سنوات</li>
+      <li onclick="answerMC(this, false)">د) 7-8 سنوات</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ج - سن الخامسة أو السادسة</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٣٣- ما الذي يميز الألعاب الفنية عن الألعاب التركيبية؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) الألعاب الفنية تعتمد على الطاقة المعرفية العقلية</li>
+      <li onclick="answerMC(this, true)">ب) الألعاب الفنية نشاط تعبيري ينبع من الوجدان والتذوق الجمالي</li>
+      <li onclick="answerMC(this, false)">ج) الألعاب الفنية لا تتطلب أدوات أو خامات</li>
+      <li onclick="answerMC(this, false)">د) الألعاب الفنية تبدأ في سن أكبر من التركيبية</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٣٤- أي من التالي يُعتبر مثالًا على الشروط الفنية لألعاب الأطفال؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) مراعاة عمر الطفل عند الشراء</li>
+      <li onclick="answerMC(this, true)">ب) أن يكون الطلاء خاليًا من الرصاص</li>
+      <li onclick="answerMC(this, false)">ج) إعطاء الطفل حرية الاختيار</li>
+      <li onclick="answerMC(this, false)">د) ارتباط اللعبة بهوية الطفل وتراثه</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب - الشروط الفنية تتعلق بالسلامة المادية للعبة</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٣٥- ما الذي تُنميه ألعاب التركيز والانتباه لذوي الاحتياجات الخاصة؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) القدرة على التوازن الجسمي</li>
+      <li onclick="answerMC(this, true)">ب) قدرة الطفل على التركيز والانتباه لفترات أطول</li>
+      <li onclick="answerMC(this, false)">ج) مهارات التواصل والحديث</li>
+      <li onclick="answerMC(this, false)">د) التفكير الرمزي والخيالي</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب - وتشمل ألعاب الألغاز وألعاب المطابقة</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">٣٦- ماذا تُسبب البطاريات وسوائلها عند فتح الأطفال لعلبة البطاريات بدون أمان؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) احتراق اللعبة فقط</li>
+      <li onclick="answerMC(this, true)">ب) الاختناق والنزيف الداخلي والحروق الكيميائية</li>
+      <li onclick="answerMC(this, false)">ج) تلوث خفيف للجلد</li>
+      <li onclick="answerMC(this, false)">د) ضرر للأثاث المحيط فقط</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب - البطاريات وسوائلها تشكل مخاطر جسيمة تشمل الاختناق والنزيف الداخلي والحروق الكيميائية</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">٣٧- ما الفرق الجوهري بين النوع الأول والثاني من إدمان الألعاب الإلكترونية؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) النوع الأول أخطر لأنه يستغرق وقتًا أطول</li>
+      <li onclick="answerMC(this, true)">ب) النوع الأول ينتهي مع انتهاء المهمة، والثاني لا نهاية له ولا يتوقف الإدمان بسرعة</li>
+      <li onclick="answerMC(this, false)">ج) النوع الثاني يلعبه شخص واحد فقط</li>
+      <li onclick="answerMC(this, false)">د) النوع الأول يُلعب عبر الإنترنت والثاني دون إنترنت</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">٣٨- في أي مرحلة عمرية يبدأ ميل الأطفال للألعاب التنافسية ويتركز اهتمامهم على التفوق والمهارة؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) الطفولة المبكرة (3-5 سنوات)</li>
+      <li onclick="answerMC(this, false)">ب) ما قبل المدرسة (5-6 سنوات)</li>
+      <li onclick="answerMC(this, true)">ج) ما قبل المراهقة</li>
+      <li onclick="answerMC(this, false)">د) المراهقة المتأخرة</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ج - في سنوات ما قبل المراهقة تصبح الألعاب التنافسية مميزة ويتركز الاهتمام على التفوق والمهارة</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">٣٩- ما الهدف المحدد للعب التمثيلي المتعلق بالوظيفة التعويضية؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) تنمية المهارات الجسمية الدقيقة</li>
+      <li onclick="answerMC(this, false)">ب) تعلم القواعد الاجتماعية من خلال التقليد</li>
+      <li onclick="answerMC(this, true)">ج) تنمية قدرة الطفل على تجاوز حدود الواقع وتلبية احتياجاته تعويضيًا</li>
+      <li onclick="answerMC(this, false)">د) إكساب الطفل مهارات لغوية جديدة</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ج</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">٤٠- ما الذي يُتيح له اللعب التركيبي مع المجموعة للطفل بشكل خاص؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) تعلم المهارات الفنية والرسم</li>
+      <li onclick="answerMC(this, true)">ب) المشاركة والتعاون واحترام عمل الآخرين</li>
+      <li onclick="answerMC(this, false)">ج) تنمية الاستقلالية والاعتماد على النفس</li>
+      <li onclick="answerMC(this, false)">د) تطوير مهارات القراءة والكتابة</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">٤١- ما الذي يُميز رسوم البنات عن رسوم الأولاد بعد سن الحادية عشرة وفق الكتاب؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) البنات يرسمن الطبيعة والأشجار أكثر</li>
+      <li onclick="answerMC(this, true)">ب) البنات يرسمن الطائرات والدبابات والمعارك</li>
+      <li onclick="answerMC(this, false)">ج) الأولاد يرسمون الشخصيات الإنسانية أكثر من البنات</li>
+      <li onclick="answerMC(this, false)">د) لا فرق في رسوم الجنسين بعد الحادية عشرة</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب - رسوم البنات بعد الحادية عشرة تشمل الطائرات والدبابات والمعارك، وتشمل رسوم الأولاد الشخصيات الإنسانية</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">٤٢- أي من التالي هو السبب الدقيق الذي يذكره الكتاب لتفضيل الصغار رسوم الفضاء والقصص العصرية؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) لأنهم يشاهدون الكثير من أفلام الفضاء</li>
+      <li onclick="answerMC(this, true)">ب) لأنهم يميلون إليها وتجذبهم وهي تُعبر عما يحبونه في هذه المرحلة</li>
+      <li onclick="answerMC(this, false)">ج) بسبب تشجيع المعلمين لهم على قراءتها</li>
+      <li onclick="answerMC(this, false)">د) لأن الصغار يفضلون القصص الواقعية دائمًا</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب - الكتاب يذكر أنهم يميلون إلى القصص العصرية حول الفضاء والقصص الفكاهية والدرامية كتعبير عن اهتماماتهم</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">٤٣- لماذا يُوصى بعدم شراء جميع الألعاب لمجموعة أشقاء دفعة واحدة ومراعاة أن تكون لكل طفل لعبة مختلفة؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) لتجنب التنافس بينهم</li>
+      <li onclick="answerMC(this, true)">ب) لأن عند الملل يمكنه الاستفادة من لعبة أخيه وتحصيل أكبر فائدة للألعاب للجميع</li>
+      <li onclick="answerMC(this, false)">ج) لأن الأطفال يستخدمون اللعبة الواحدة فقط</li>
+      <li onclick="answerMC(this, false)">د) لتوفير تكاليف الشراء</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب - نص الكتاب على أن عند الملل يمكنه الاستفادة من لعبة أخيه وتحصيل أكبر فائدة مع الاتفاق والقبول من الجميع</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">٤٤- ما المفهوم الأساسي الذي يُفرق بين الألعاب الترويحية وألعاب ما قبل المراهقة؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) ألعاب ما قبل المراهقة أقل تنظيمًا وأكثر فوضى</li>
+      <li onclick="answerMC(this, true)">ب) الألعاب الترويحية تفتقر إلى التنافس وهي جماعية بينما قبل المراهقة يتميز بالطابع التنافسي والتفوق</li>
+      <li onclick="answerMC(this, false)">ج) الألعاب الترويحية فردية وما قبل المراهقة جماعية</li>
+      <li onclick="answerMC(this, false)">د) لا فرق بينهما من حيث التنافسية</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">٤٥- ما الأثر المحدد الذي يُنبه إليه الكتاب عن ارتفاع نسبة الجرائم الأخلاقية كالاعتداء والزنا في المجتمعات التي تنتشر فيها الألعاب الإلكترونية؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) الألعاب تعلم الأطفال قيم المشاركة والتعاون</li>
+      <li onclick="answerMC(this, false)">ب) السبب هو ضعف الرقابة الأسرية</li>
+      <li onclick="answerMC(this, true)">ج) السبب في ذلك ألعاب العنف التي يمارسها الأفراد وثبت أن هذه الألعاب تُؤثر على الصحة العامة للطفل على المدى البعيد</li>
+      <li onclick="answerMC(this, false)">د) السبب يعود للعوامل الاقتصادية لا الألعاب</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ج - نص الكتاب صراحة على أن ألعاب العنف هي السبب ومنبه لآثارها على المدى البعيد</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٤٦- ما الذي يُعلمه اللعب التمثيلي للطفل عندما يمثل دور الطبيب؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) يتعلم مبادئ علم الطب الحديث</li>
+      <li onclick="answerMC(this, true)">ب) يساعده على التغلب من خوفه من زيارة الطبيب</li>
+      <li onclick="answerMC(this, false)">ج) يتعلم كيف يعامل الآخرين بصرامة</li>
+      <li onclick="answerMC(this, false)">د) يطور التفكير العلمي المنطقي</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٤٧- ما الذي أثبتته الدراسات الحديثة عن الأطفال الذين يميلون للألعاب الإلكترونية العنيفة؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) يمتلكون قدرة مرتفعة على التركيز في الدراسة</li>
+      <li onclick="answerMC(this, true)">ب) لديهم تراجع وضعف في التحصيل الأكاديمي</li>
+      <li onclick="answerMC(this, false)">ج) يتميزون بمهارات اجتماعية أعلى</li>
+      <li onclick="answerMC(this, false)">د) يطورون ذكاءً استراتيجيًا أعلى</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب - نص الكتاب على أن الدراسات أثبتت أن هؤلاء الأطفال لديهم تراجع وضعف في التحصيل الأكاديمي</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٤٨- ما الذي تتضمنه ألعاب التركيز والانتباه لدى ذوي الاحتياجات الخاصة؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) ألعاب التزلج والتوازن</li>
+      <li onclick="answerMC(this, true)">ب) ألعاب الألغاز وألعاب المطابقة</li>
+      <li onclick="answerMC(this, false)">ج) تبادل الحديث والاستماع</li>
+      <li onclick="answerMC(this, false)">د) الصور والكلمات والقراءة</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ب</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٤٩- أي من التالي ليس من أنواع اللعب المتاحة لذوي الاحتياجات الخاصة؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) اللعب الحسي</li>
+      <li onclick="answerMC(this, false)">ب) اللعب الحركي</li>
+      <li onclick="answerMC(this, false)">ج) اللعب الرمزي</li>
+      <li onclick="answerMC(this, true)">د) اللعب التنافسي الفردي</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: د - اللعب التنافسي الفردي ليس مذكورًا ضمن أنواع اللعب لذوي الاحتياجات الخاصة</div>
+  </div>
+
+  <div class="q-card" data-type="mc" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-mc">اختياري</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٥٠- ما أهم ما يميز الشرط رقم ١١ من الشروط العامة لاختيار ألعاب الأطفال؟</div>
+    <ul class="q-options">
+      <li onclick="answerMC(this, false)">أ) أن تكون اللعبة آمنة بلا حواف حادة</li>
+      <li onclick="answerMC(this, false)">ب) أن تكون اللعبة مناسبة للعمر</li>
+      <li onclick="answerMC(this, true)">ج) أن تزيد اللعبة من انتماء الطفل لدينه ولوطنه وهويته وتراثه</li>
+      <li onclick="answerMC(this, false)">د) أن تكون اللعبة قابلة للغسل</li>
+    </ul>
+    <div class="answer-reveal">✅ الإجابة الصحيحة: ج</div>
+  </div>
+
+  <!-- ===== مقالي ===== -->
+  <div class="q-card" data-type="essay" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٥١- اشرح بالتفصيل مفهوم الألعاب التمثيلية وأهميتها في نمو الطفل.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>الإجابة النموذجية:</strong><br><br>
+      <strong>التعريف:</strong> الألعاب التمثيلية هي النوع من اللعب الذي يتجلى في تقمص الطفل لشخصيات الكبار ومحاكاة سلوكهم وأساليبهم الحياتية التي يراها وينفعل بها. تعتمد بالدرجة الأولى على خيال الطفل الواسع وتُسمى أيضًا الألعاب الإبداعية التخيلية.<br><br>
+      <strong>الأهمية والفوائد:</strong><br>
+      1. يتعلم الأطفال التعبير عن مشاعرهم من الغضب والحزن والقلق<br>
+      2. يُتيح فرصة التفكير حول تجارب إيجابية أو سلبية<br>
+      3. الطفل يستعمل جسمه كله (لا دماغه وصوته فقط) أثناء اللعب<br>
+      4. يُعد منفسًا لتفريغ مشاعر التوتر والقلق والخوف والغضب<br>
+      5. يساعد الطفل على التغلب على مخاوفه (مثل تمثيل الطبيب يُذهب الخوف منه)<br>
+      6. يُطور المهارات الجسمية والتنسيق البصري<br>
+      7. يُنمي المهارات الاجتماعية: المشاركة والإصغاء والتعاون والانتظار<br>
+      8. يُكسب مهارة التخطيط وتوزيع الأدوار وحل المشكلات<br>
+      9. له وظيفة تعويضية: تنمية قدرة الطفل على تجاوز حدود الواقع وتلبية احتياجاته تعويضيًا<br><br>
+      <strong>بيئة اللعب:</strong> ركن المنزل والطبيب والدكان في الروضة أماكن مثالية له.
+    </div>
+  </div>
+
+  <div class="q-card" data-type="essay" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">٥٢- ناقش بالتفصيل إيجابيات وسلبيات الألعاب الإلكترونية مع ذكر أمثلة.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>الإيجابيات:</strong><br>
+      1. تنمية الذكاء وسرعة التفكير وزيادة الأداء المعرفي<br>
+      2. تشحذ التفكير الاستراتيجي والمهارات المنطقية<br>
+      3. تُحسن التناسق بين اليد والعين<br>
+      4. تُحسن عملية اتخاذ القرار<br>
+      5. تُشجع على القراءة من خلال الحوار<br>
+      6. تُشبع خيال الطفل وتزيد نشاطه<br>
+      7. تزيد الاهتمام بالتكنولوجيا<br>
+      8. تساعد الأشخاص المهمشين على التواصل<br>
+      9. تُستخدم في التعليم وتنمي مهارات الحياة<br>
+      10. الأطفال الذين يلعبونها لديهم أداء فكري مرتفع وكفاءة دراسية عالية<br><br>
+      <strong>السلبيات:</strong><br>
+      1. تُنمي العنف وتُعلم طرق ارتكاب الجريمة<br>
+      2. تُسبب العزلة الاجتماعية والأنانية<br>
+      3. ارتبطت بارتفاع نسب الجرائم في المجتمعات<br>
+      4. تُؤثر على الصحة: التهابات المفاصل وقلة المرونة والاضطرابات النفسية<br>
+      5. اللعب الطويل يُكوّن السلوك الإدماني الوسواسي<br>
+      6. الدراسات: الأطفال الذين يميلون للألعاب العنيفة لديهم تراجع في التحصيل الأكاديمي
+    </div>
+  </div>
+
+  <div class="q-card" data-type="essay" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٥٣- اذكر أهداف اللعب التركيبي بشكل مفصل.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>أهداف اللعب التركيبي:</strong><br><br>
+      1. <strong>التفكير العلمي:</strong> يتعلم مهارات كالمقارنة والملاحظة والتحليل والتنبؤ ومفهوم التوازن والتمييز بين الأشكال<br>
+      2. <strong>المفاهيم الرياضية:</strong> يتعلم التصنيف والتسلسل والأطوال والمساحة والأعداد والأجزاء<br>
+      3. <strong>النمو اللغوي والاجتماعي:</strong> تزيد قدراته اللغوية وتتطور مهارته في المحادثة والحوار<br>
+      4. <strong>الشعور بالإنجاز:</strong> يُنمي شعور الطفل بالإنجاز ويُعزز ثقته بنفسه وصورته الإيجابية<br>
+      5. <strong>المهارات الاجتماعية:</strong> عند الإشراك مع مجموعة يتعلم المشاركة والتعاون واحترام عمل الآخرين<br>
+      6. <strong>التخطيط:</strong> يُنمي قدرة الطفل على التخطيط ويُساعده على الانتقال من التخطيط العشوائي إلى مرحلة البناء المنظم
+    </div>
+  </div>
+
+  <div class="q-card" data-type="essay" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٥٤- اشرح إدمان الألعاب الإلكترونية: تعريفه وأنواعه وعلاماته وعلاجه.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>التعريف:</strong> يتحول حب الألعاب إلى إدمان عندما يقضي اللاعبون معظم وقتهم في اللعب على حساب العمل أو الدراسة أو التمارين أو الأنشطة الاجتماعية. أصبح معترفًا به دوليًا ويُساوي بخطورته إدمان المقامرة القهرية.<br><br>
+      <strong>أنواع الإدمان:</strong><br>
+      - النوع الأول: مهمة واحدة/لاعب واحد - الإدمان ينتهي عند انتهاء المهمة<br>
+      - النوع الثاني: متعدد اللاعبين عبر الإنترنت/لا نهاية - الإدمان لا ينتهي بسرعة<br><br>
+      <strong>علامات الإدمان (7):</strong> تغير السلوك - تغير المزاج - العزلة الاجتماعية - فقدان الرغبة بالأنشطة الأخرى - القلق أو الاكتئاب - تدني الإنجاز - صعوبة التحكم في الوقت<br><br>
+      <strong>العلاج:</strong> لا أدوية - يُفضل العلاج السلوكي المعرفي الذي يُعدّل أنماط التفكير للتعامل مع مواقف الحياة.
+    </div>
+  </div>
+
+  <div class="q-card" data-type="essay" data-level="easy">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-easy">سهل</span></div>
+    <div class="q-text">٥٥- اذكر الشروط الفنية لشراء ألعاب الأطفال مع التعليل.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>الشروط الفنية:</strong><br>
+      1. ألا تكون فيها جوانب حادة أو زوايا مدببة حتى لا تُؤذي الطفل<br>
+      2. أن تكون الألوان ثابتة حتى لا تضر الطفل إذا وضعها في فمه<br>
+      3. ألا تكون ذات شرائط أو حبال طويلة حتى لا تلتف حول رقبة الطفل<br>
+      4. ألا تكون صغيرة جدًا مما يسهل ابتلاعها<br>
+      5. ألا تكون قابلة للكسر بسهولة أو للاشتعال<br>
+      6. الألعاب التي تعمل بالبطاريات: علبة مؤمنة ببراغي (البطاريات وسوائلها خطرة: اختناق + نزيف داخلي + حروق كيميائية)<br>
+      7. ألا تكون من مواد يمكن للطفل نزع جزء منها بأسنانه أو أظافره<br>
+      8. الألعاب القماشية مقاومة للاشتعال<br>
+      9. الألعاب المحشوة قابلة للغسل<br>
+      10. الطلاء خالٍ من الرصاص
+    </div>
+  </div>
+
+  <div class="q-card" data-type="essay" data-level="med">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-med">متوسط</span></div>
+    <div class="q-text">٥٦- اشرح فوائد اللعب الحسي لأطفال ذوي الاحتياجات الخاصة بالتفصيل.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>فوائد اللعب الحسي (6 فوائد):</strong><br><br>
+      1. <strong>التطور الإدراكي:</strong> من خلال فهم كيفية عمل الأشياء ومقارنة خصائص المواد المختلفة ببعضها<br>
+      2. <strong>المهارات الاجتماعية:</strong> مشاهدة كيفية لعب الآخرين ونسخ الأفكار ومشاركتها بطريقة سليمة<br>
+      3. <strong>الوعي الذاتي:</strong> التمييز بين الأشياء التي يحبونها وتلك التي لا يحبونها مما يزيد من فهمهم لأنفسهم<br>
+      4. <strong>التطور البدني:</strong> الأنشطة الحسية تُدرب العضلات الصغيرة في الأيدي والأصابع (التحكم الدقيق في الحركة)<br>
+      5. <strong>التطور العاطفي:</strong> اللعب وسيلة لإطلاق العنان للطاقة والتخفيف من التوتر والتعبير عن المشاعر الإيجابية<br>
+      6. <strong>مهارات الاتصال:</strong> بغض النظر عن مستوى تطور اللغة، يُعبر الأطفال عن ردود أفعالهم (الإثارة عند رش الماء، التعجب عند الجديد)
+    </div>
+  </div>
+
+  <div class="q-card" data-type="essay" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">٥٧- اشرح الميول القرائية للأطفال وكيف تتطور من الرضاعة حتى المراهقة.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>تطور الميول القرائية:</strong><br><br>
+      - <strong>العام الأول:</strong> يسمع الرضيع غناء الكبار ويُبدي بهجة<br>
+      - <strong>العام الثاني:</strong> يحب النظر إلى الكتب المصورة بألوان زاهية والاستمتاع بقصصها<br>
+      - <strong>الصغار عمومًا:</strong> يفضلون قصص الأشخاص والحيوانات المألوفة، يميلون للقصص العصرية والفكاهية والدرامية والقصص عن حيوانات تتسلك سلوك الكائنات الإنسانية<br>
+      - <strong>6-7 سنوات:</strong> قصص الطبيعة والرياح والأشجار والطيور وحكايات الجن والشخصيات الخرافية البسيطة<br>
+      - <strong>9-10 سنوات:</strong> يضعف اهتمامه بالحكايات السابقة ويميل لقصص المغامرة والكوميديا والرعب والأشباح<br>
+      - <strong>المراهقة:</strong> تصبح الميول القرائية أكثر صقلًا وأكثر إمتاعًا من الناحية العقلية<br><br>
+      <strong>ملاحظة:</strong> القدرة القرائية تحدد ما يُحب الطفل، وتنتقل الميول من مرحلة لأخرى مع النمو المعرفي.
+    </div>
+  </div>
+
+  <div class="q-card" data-type="essay" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">٥٨- قارن بين الألعاب التركيبية والألعاب الفنية من حيث التعريف والأهداف وأوجه الاتفاق والاختلاف.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>أوجه الاتفاق:</strong><br>
+      - كلاهما نوع من أنواع اللعب لدى الأطفال<br>
+      - كلاهما يظهر في مرحلة الطفولة<br>
+      - الألعاب الفنية تدخل ضمن نطاق الألعاب التركيبية<br><br>
+      <strong>أوجه الاختلاف:</strong><br>
+      <strong>التركيبية:</strong> تعتمد على الطاقات العقلية المعرفية - تهدف لتنمية التفكير العلمي والمفاهيم الرياضية - تبدأ في سن 5-6 سنوات - أمثلتها: بناء المنازل والقطارات والمكعبات<br>
+      <strong>الفنية:</strong> نشاط تعبيري ينبع من الوجدان والتذوق الجمالي - تهدف لتنمية التعبير الإبداعي والتذوق الجمالي وتطوير العضلات الصغيرة وتمهيد الطريق للكتابة - تشمل الرسم والتلوين والنحت بالطين<br><br>
+      <strong>الخلاصة:</strong> التركيبية = عقل + بناء، الفنية = وجدان + جمال + إبداع
+    </div>
+  </div>
+
+  <div class="q-card" data-type="essay" data-level="vhard">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-vhard">صعب جداً</span></div>
+    <div class="q-text">٥٩- اشرح بالتفصيل نصائح اختيار ألعاب ذوي الاحتياجات الخاصة وأنواع اللعب المتاحة لهم مع التعليل لكل نوع.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>نصائح الاختيار:</strong><br>
+      1. تحديد الاحتياجات: حدد الاحتياجات الخاصة للطفل لاختيار الألعاب المناسبة<br>
+      2. التركيز على المهارات: اختر الألعاب التي تساعد على تطوير المهارات المطلوبة لتحقيق التقدم<br>
+      3. الأمان: تأكد أن الألعاب آمنة وبلا أجزاء صغيرة<br>
+      4. المرونة: اختر ألعابًا يمكن تعديلها لاحتياجات الطفل المتغيرة<br>
+      5. التنوع: قدم مجموعة متنوعة لتشجيعه على الاستكشاف والتعلم<br><br>
+      <strong>أنواع اللعب والتعليل:</strong><br>
+      - <strong>الحسي:</strong> يُحفز الحواس ويُعزز الإدراك الحسي والمهارات العصبية<br>
+      - <strong>الحركي:</strong> يُحسن التنسيق الحركي واللياقة البدنية<br>
+      - <strong>الرمزي:</strong> يُطور الخيال والتفكير الرمزي<br>
+      - <strong>التعليمي:</strong> يُعلم مهارات معينة بطريقة مرحة<br>
+      - <strong>التركيز والانتباه:</strong> يُعزز القدرة على التركيز لفترات أطول<br>
+      - <strong>التوازن:</strong> يُحسن التوازن والقدرات الحركية<br>
+      - <strong>التواصل واللغة:</strong> يُحسن مهارات التواصل
+    </div>
+  </div>
+
+  <div class="q-card" data-type="essay" data-level="hard">
+    <div class="q-meta"><span class="q-badge badge-essay">مقالي</span><span class="q-badge badge-hard">صعب</span></div>
+    <div class="q-text">٦٠- اذكر الشروط العامة لاختيار ألعاب الأطفال (11 شرطًا) مع التعليل الموجز لكل شرط.</div>
+    <button class="show-ans-btn" onclick="toggleEssay(this)">👁 عرض الإجابة النموذجية</button>
+    <div class="essay-answer">
+      <strong>الشروط العامة (11 شرطًا):</strong><br><br>
+      1. <strong>العمر:</strong> لكل مرحلة عمرية ألعاب أنسب منها<br>
+      2. <strong>عدم الإغراق:</strong> لعبة واحدة كل فترة حتى لا يمل الطفل<br>
+      3. <strong>تجنب الحادة والسامة:</strong> خطرة خصوصًا عند وضع الأشياء في الفم<br>
+      4. <strong>تنمية العقل والتفكير:</strong> تناسب عمر الطفل وجنسه<br>
+      5. <strong>أصوات مفهومة:</strong> كأصوات الحيوانات المألوفة<br>
+      6. <strong>تجنب الأصوات المزعجة:</strong> التي تؤثر سلبًا على الطفل<br>
+      7. <strong>الألعاب الجماعية:</strong> تُنمي التعاون والعمل الجماعي<br>
+      8. <strong>التوقيت المناسب:</strong> كمكافأة بعد العمل الجميل<br>
+      9. <strong>تنوع ألعاب الأشقاء:</strong> حتى يستفيد كل منهم من لعبة الآخر<br>
+      10. <strong>حرية الاختيار:</strong> يُخيَّر الطفل بين لعبتين أو يختار اللون<br>
+      11. <strong>الهوية والانتماء:</strong> تزيد انتماء الطفل لدينه وهويته وتراثه
+    </div>
+  </div>
+
+  </div><!-- end quiz-list -->
+</div>
+
+<script>
+  let correct = 0, total = 0;
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  function answerTF(btn, userAns, correctAns, explanation) {
+    const parent = btn.closest('.q-card');
+    if (parent.dataset.answered) return;
+    parent.dataset.answered = 'true';
+    total++;
+    const btns = parent.querySelectorAll('.tf-btn');
+    btns.forEach(b => b.style.pointerEvents = 'none');
+    if (userAns === correctAns) {
+      btn.classList.add('correct');
+      correct++;
+    } else {
+      btn.classList.add('wrong');
+      btns.forEach(b => { if (b !== btn) b.classList.add('correct'); });
+    }
+    const rev = parent.querySelector('.answer-reveal');
+    rev.textContent = (userAns === correctAns ? '✅ ' : '❌ ') + explanation;
+    rev.classList.add('show');
+    updateScore();
+  }
+
+  function answerMC(li, isCorrect) {
+    const parent = li.closest('.q-card');
+    if (parent.dataset.answered) return;
+    parent.dataset.answered = 'true';
+    total++;
+    const allLi = parent.querySelectorAll('li');
+    allLi.forEach(l => l.style.pointerEvents = 'none');
+    if (isCorrect) {
+      li.classList.add('correct');
+      correct++;
+    } else {
+      li.classList.add('wrong');
+      allLi.forEach(l => { if (l.onclick && l !== li) { /* mark correct */ } });
+    }
+    parent.querySelector('.answer-reveal').classList.add('show');
+    updateScore();
+  }
+
+  function toggleEssay(btn) {
+    const ans = btn.nextElementSibling;
+    if (ans.classList.contains('show')) {
+      ans.classList.remove('show');
+      btn.textContent = '👁 عرض الإجابة النموذجية';
+    } else {
+      ans.classList.add('show');
+      btn.textContent = '🙈 إخفاء الإجابة';
+    }
+  }
+
+  function updateScore() {
+    document.getElementById('score-val').textContent = correct + ' / ' + total;
+  }
+
+  function resetQuiz() {
+    correct = 0; total = 0;
+    updateScore();
+    document.querySelectorAll('.q-card').forEach(c => {
+      delete c.dataset.answered;
+      c.querySelectorAll('.tf-btn, .q-options li').forEach(el => {
+        el.classList.remove('correct','wrong');
+        el.style.pointerEvents = '';
+      });
+      c.querySelectorAll('.answer-reveal').forEach(r => r.classList.remove('show'));
+      c.querySelectorAll('.essay-answer').forEach(r => { r.classList.remove('show'); });
+      c.querySelectorAll('.show-ans-btn').forEach(b => b.textContent = '👁 عرض الإجابة النموذجية');
+    });
+  }
+
+  function filterQ(btn, type) {
+    document.querySelectorAll('.quiz-filter').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    document.querySelectorAll('.q-card').forEach(card => {
+      const cardType = card.dataset.type;
+      const cardLevel = card.dataset.level;
+      if (type === 'all' || type === cardType || type === cardLevel) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+</script>
+</body>
+</html>
